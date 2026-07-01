@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { Login } from './components/Login' 
-import { Upload, Calendar, AlertTriangle, CheckCircle2, LayoutDashboard, BarChart3, LogOut, Search, X, Loader2, Moon, Sun, Plus, Trash2 } from 'lucide-react'
+import { Upload, Calendar, AlertTriangle, CheckCircle2, LayoutDashboard, BarChart3, Search, X, Loader2, Moon, Sun, Plus, Trash2 } from 'lucide-react'
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, PieChart, Pie, Cell } from 'recharts'
 import { supabase } from './lib/supabase'
 import type { Session } from '@supabase/supabase-js'
@@ -517,15 +517,6 @@ function App() {
 
     setLoading(true);
     try {
-      // Get the analysis
-      const { data: analysisData, error: analysisError } = await supabase
-        .from('analyses')
-        .select('*')
-        .eq('id', analysisId)
-        .single();
-
-      if (analysisError) throw analysisError;
-
       // Get the task IDs for this analysis
       const { data: taskLinks, error: linkError } = await supabase
         .from('analysis_tasks')
